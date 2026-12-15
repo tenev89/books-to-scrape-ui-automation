@@ -1,0 +1,47 @@
+README.md
+  s_87e581da074053::t_21b322889fa52c 28-30,36-37,46-55,118,127-128
+src/main/java/project/automation/components/PageIndicator.java
+  s_87e581da074053::t_dbacf4b57bdb6f 5,8-13,20,27
+src/main/java/project/automation/components/SideBar.java
+  s_87e581da074053::t_b851adeebeb4a1 4-16
+src/main/java/project/automation/elements/Element.java
+  s_87e581da074053::t_849c6d6ed32f91 1,3,5,9,12-20,23,26-28,32,34-35,41-61,67,70-105
+src/main/java/project/automation/elements/Table.java
+  s_87e581da074053::t_0038f4a0bbad8e 1,11-14,16-17,21-22,25-27,30,32-40
+src/main/java/project/automation/pages/BookPage.java
+  s_87e581da074053::t_8b3557272d88b2 4-13
+src/main/java/project/automation/pages/CategoryPage.java
+  s_87e581da074053::t_c198fb2cc448bc 1-12
+src/main/java/project/automation/pages/HomePage.java
+  s_87e581da074053::t_b027379f4fe5d9 5,8,11-13,34,36-38
+src/test/java/project/automation/tests/NextButtonAbsentOnLastPageTest.java
+  s_87e581da074053::t_65363cd144a7bd 13-14
+src/test/java/project/automation/tests/NextPageShowsDistinctBooksTest.java
+  s_87e581da074053::t_b82c5cfb742fbb 12-13
+src/test/java/project/automation/tests/PriceIsDisplayedCorrectlyTest.java
+  s_87e581da074053::t_76e43a0dfe6758 5,12-14
+src/test/java/project/automation/tests/ProductInformationTest.java
+  s_87e581da074053::t_b862a13cf0fcb2 5,8-9,12-20,23-24
+src/test/java/project/automation/tests/SelectingParticularBookTest.java
+  s_87e581da074053::t_6846a7d9d29ad5 6-7,14-17
+src/test/java/project/automation/tests/SideBarCategoriesFiltersTest.java
+  s_87e581da074053::t_c925309063b8c6 6,13-14
+src/test/java/project/automation/tests/SuccessfulLoadingOfHomePageTest.java
+  s_87e581da074053::t_06547803c4a5ca 3,13-15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "4f59e4ec2b0d229366f088013e2f63c0e5a5fe8a",
+  "prompts": {},
+  "sessions": {
+    "s_87e581da074053": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "699f318b-d52c-4224-81dc-4f34ffd94623",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Toncho Tenev <142799624+tenev89@users.noreply.github.com>"
+    }
+  }
+}
