@@ -2,15 +2,15 @@ package project.automation.pages;
 
 import io.qameta.allure.Step;
 import org.openqa.selenium.By;
-import org.testng.Assert;
-import project.automation.core.BasePage;
+import project.automation.elements.Element;
 import project.automation.utils.Browser;
 
-public class HomePage extends BasePage {
+public class HomePage {
     private static final String HOME_PAGE_URL = "https://books.toscrape.com/";
     private static final String CATALOG_PAGE_URL = "https://books.toscrape.com/catalogue/page-%d.html";
-    private static final By BOOK_OLIO = By.cssSelector("a[title=\"Olio\"]");
-    private static final By BOOK_SOUMISSION = By.cssSelector("a[title=\"Soumission\"]");
+
+    public static final Element OLIO_BOOK = new Element("\"Olio\" book", By.cssSelector("h3 a[title=\"Olio\"]"));
+    public static final Element SOUMISSION_BOOK = new Element("\"Soumission\" book", By.cssSelector("h3 a[title=\"Soumission\"]"));
 
     /**
      * Opens the Home Page of books.toscrape.com
@@ -31,31 +31,10 @@ public class HomePage extends BasePage {
     }
 
     /**
-     * Asserts that Page title is expected
-     *
-     * @param expectedTitle    the expected title page message
-     * @param messageOnFailure the message that will appear in your reports in case of assert test failure
+     * Returns the title of the browser tab
      */
-    @Step("Verify the page title contains \"{expectedTitle}\"")
-    public static void verifyPageTitle(String expectedTitle, String messageOnFailure) {
-        String actualTitle = Browser.driver.getTitle();
-        Assert.assertTrue(actualTitle.contains(expectedTitle), messageOnFailure);
-    }
-
-    /**
-     * Opens the "Olio" book page
-     */
-    @Step("Open the book \"Olio\"")
-    public static void clickOlioBookLink() {
-        scrollToElement(BOOK_OLIO);
-        click(BOOK_OLIO);
-    }
-
-    /**
-     * Opens the "Soumission" book page
-     */
-    @Step("Open the book \"Soumission\"")
-    public static void clickSoumissionBookLink() {
-        click(BOOK_SOUMISSION);
+    @Step("Read the page title")
+    public static String getPageTitle() {
+        return Browser.driver.getTitle();
     }
 }

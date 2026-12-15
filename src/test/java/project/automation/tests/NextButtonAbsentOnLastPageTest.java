@@ -10,6 +10,7 @@ public class NextButtonAbsentOnLastPageTest extends BaseTest {
     public void nextButtonAbsentOnLastPage() {
         HomePage.open();
         PageIndicator.openLastPage();
-        PageIndicator.verifyNextButtonAbsent("Next button is still present");
+        PageIndicator.CURRENT_PAGE.scrollTo();
+        PageIndicator.NEXT_BUTTON.verifyAbsent();
     }
 }

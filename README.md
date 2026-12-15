@@ -25,14 +25,16 @@ UI test automation project for the demo bookstore [books.toscrape.com](https://b
 ├── testng.xml                          – test suite
 └── src
     ├── main/java/project/automation    – the framework
-    │   ├── core/BasePage.java          – shared Selenium actions (click, getText, scroll...), each one logged
+    │   ├── elements/                   – element types with their actions and checks
+    │   │   ├── Element.java            – base class: click, getText, verifyText...
+    │   │   └── Table.java              – adds reading and checking of rows
     │   ├── components/                 – reusable page parts
     │   │   ├── SideBar.java            – category sidebar
     │   │   └── PageIndicator.java      – pagination
     │   ├── pages/                      – page objects
     │   │   ├── HomePage.java
-    │   │   ├── BookPageOlio.java
-    │   │   └── BookPageSoumission.java
+    │   │   ├── CategoryPage.java
+    │   │   └── BookPage.java
     │   └── utils/Browser.java          – starts and closes the browser
     └── test                            – the tests
         ├── java/project/automation
@@ -41,9 +43,16 @@ UI test automation project for the demo bookstore [books.toscrape.com](https://b
         └── resources/                  – Allure and Logback config
 ```
 
-The project uses the **Page Object Model**:
-- **Page objects** (`src/main`) hold the locators, the page actions and the `verify...` methods that check the page, such as `verifyPrice(...)` or `verifyProductInformation()`.
-- **Tests** (`src/test`) read like the user flow: open a page, act on it, then call the page's `verify...` methods.
+The project uses the **Page Object Model** with typed elements:
+- **Elements** (`elements/`) hold the actions and the `verify...` methods, such as `click()`, `verifyText(...)` or `verifyAbsent()`. Every element has a readable name that appears in the logs, the report and the failure messages. A new type extends `Element`.
+- **Page objects** (`pages/`, `components/`) only declare their elements and the navigation. They contain no assertions.
+- **Tests** (`src/test`) hold the expected data and read like the user flow:
+
+```java
+HomePage.open();
+HomePage.OLIO_BOOK.click();
+BookPage.PRICE.verifyText("£23.88");
+```
 
 ## Test cases
 
@@ -106,7 +115,7 @@ Without the Allure CLI installed, use `npx allure-commandline` in place of `allu
 
 The report shows:
 - every test with its status and duration
-- each step the test performed (for example *Open the home page*, *Verify the price is "£23.88"*)
+- each step the test performed (for example *Open the home page*, *Verify Book price is "£23.88"*)
 
 ## Logging
 
@@ -115,8 +124,8 @@ Every browser action is logged with SLF4J + Logback, both to the console and to 
 ```
 10:15:02.114 INFO  BaseTest - Starting test: examinePrice
 10:15:02.120 INFO  Browser - Opening chrome (headless: false)
-10:15:05.002 INFO  BasePage - Clicking By.cssSelector: a[title="Olio"]
-10:15:05.640 INFO  BasePage - Reading the text of By.cssSelector: .product_main .price_color
+10:15:05.002 INFO  Element - Clicking "Olio" book (By.cssSelector: h3 a[title="Olio"])
+10:15:05.640 INFO  Element - Reading the text of Book price (By.cssSelector: .product_main .price_color)
 10:15:05.701 INFO  BaseTest - Test passed: examinePrice
 10:15:05.705 INFO  Browser - Closing chrome
 ```
