@@ -2,60 +2,29 @@ package project.automation.components;
 
 import io.qameta.allure.Step;
 import org.openqa.selenium.By;
-import org.testng.Assert;
-import project.automation.core.BasePage;
+import project.automation.elements.Element;
 import project.automation.pages.HomePage;
 
-public class PageIndicator extends BasePage {
-
-    private static final By NEXT_PAGE_BUTTON = By.cssSelector(".pager .next > a");
-    private static final By CURRENT_PAGE_TEXT = By.cssSelector(".pager .current");
-
-    /**
-     * Selects the button Next and redirects to second page
-     */
-    @Step("Click the \"next\" button")
-    public static void clickNextPageButton() {
-        scrollToElement(NEXT_PAGE_BUTTON);
-        click(NEXT_PAGE_BUTTON);
-    }
-
-    /**
-     * Assert the page number is expected
-     * @param expectedPageIndicator the expected page number text, e.g. "Page 2"
-     * @param messageOnFailure the message that will appear in your reports in case of assert test failure
-     */
-    @Step("Verify the pager shows \"{expectedPageIndicator}\"")
-    public static void verifyPageIndicator(String expectedPageIndicator, String messageOnFailure) {
-        String actualPageIndicator = getText(CURRENT_PAGE_TEXT);
-        Assert.assertTrue(actualPageIndicator.contains(expectedPageIndicator), messageOnFailure);
-    }
+/**
+ * The pagination under the list of books
+ */
+public class PageIndicator {
+    public static final Element NEXT_BUTTON = new Element("\"next\" button", By.cssSelector(".pager .next > a"));
+    public static final Element CURRENT_PAGE = new Element("Current page text", By.cssSelector(".pager .current"));
 
     /**
      * Redirects to the last page
      */
     @Step("Open the last catalogue page")
     public static void openLastPage() {
-        int totalPages = PageIndicator.getTotalPageCount();
-        HomePage.openPage(totalPages);
+        HomePage.openPage(getTotalPageCount());
     }
 
     /**
      * Reads the pagination text (e.g. "Page 1 of 50") and returns the total number of pages
      */
     public static int getTotalPageCount() {
-        String pageText = getText(CURRENT_PAGE_TEXT).trim();
-        String[] words = pageText.split("\\s+");
+        String[] words = CURRENT_PAGE.getText().trim().split("\\s+");
         return Integer.parseInt(words[words.length - 1]);
-    }
-
-    /**
-     * Assert that the Next button is not displayed
-     * @param messageOnFailure the message that will appear in your reports in case of assert test failure
-     */
-    @Step("Verify the \"next\" button is not shown")
-    public static void verifyNextButtonAbsent(String messageOnFailure) {
-        scrollToElement(CURRENT_PAGE_TEXT);
-        Assert.assertFalse(isElementPresent(NEXT_PAGE_BUTTON), messageOnFailure);
     }
 }

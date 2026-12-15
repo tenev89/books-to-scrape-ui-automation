@@ -9,8 +9,7 @@ import project.automation.pages.HomePage;
 public class NextPageShowsDistinctBooksTest extends BaseTest {
     public void selectNextPage() {
         HomePage.open();
-        PageIndicator.clickNextPageButton();
-        PageIndicator.verifyPageIndicator("Page 2",
-                "Pager does not show page 2");
+        PageIndicator.NEXT_BUTTON.click();
+        PageIndicator.CURRENT_PAGE.verifyTextContains("Page 2");
     }
 }
